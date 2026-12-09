@@ -1,0 +1,118 @@
+# 《等以后》第三章「摩托」正式对话（2026-12-01）
+# 底本：故事线总纲第三章 + 分支与因果设计 v1（三选一 + 刹车片门槛）+ v1.1
+# （对话选择含显式沉默、老周往事支线、母亲卤蛋小节拍、黑板算术、深夜座机告别）。
+# 方针：方向级实现——功能级短句为主，不自创重大新剧情；不给主角/母亲/青梅起名字。
+# 结构（导演脚本 scripts/street_ch3.gd 按阶段触发）：
+#   ch3_meet        修车摊：兄弟与旧摩托登场， intro 叙事后跳 ch3_meet_choice（三选一菜单）
+#   ch3_meet_choice 三选一：劝他（ch3_advised，无属性）｜沉默陪修（ch3_accompanied +
+#                   ch3_silence，收敛点 奔波 +1，一次性 gain_ch3_repair）｜先回摊上
+#                   （ch3_back_to_stall，收敛点 积蓄 +1，一次性 gain_ch3_stall）
+#   ch3_brake       积蓄门槛选项：积蓄 >= 5 且未换过，替他换刹车片（ch3_brake_paid），
+#                   播完跳回 ch3_meet_choice 重选（护栏：换没换，事故都发生，见 v1）
+#   ch3_alley       巷口：黑板拼音→算术；她弟弟捣乱被姐姐揪回去（qingmei_brother_met）
+#   ch3_zhou        修车摊：老周往事——当兵回来，连夜骑四十里接未婚妻（zhou_backstory）
+#   ch3_egg         早点摊：母亲给来吃东西的兄弟多夹一个卤蛋，钱没收
+#   ch3_phone       深夜座机：同学考上外地大学，告别（总纲支线 4，ch3_classmate_left）
+# 回收范式：ch2_dream_known 的玩家在 ch3_meet 开场多一句兄弟的调侃（v1.1 回收排班）。
+# 软门槛范式同前章：条件回应用 [if ... /]，不达标由气泡菜单 hide_failed_responses 隐藏。
+# 刹车片定价（S8 数值草案 v2 回填）：门槛积蓄 >= 5 不变，换片扣积蓄 2（ch3_brake 收敛点 mutation）。
+
+using StatsSystem
+using StoryState
+
+~ ch3_meet
+夜里开始暖了。修车摊的灯还亮着，他蹲在那辆旧摩托旁边，踹了两脚，车子咳了一声，着了。
+兄弟: 它跟我一样，慢热。
+if StoryState.get_flag("ch2_dream_known", false):
+	兄弟: 你最近老往巷口那边跑啊。
+	他蹲下来，看着那辆车，手搭在车把上。
+兄弟: 夜里跑一趟山路，拉点活。攒够钱，换辆新的。
+=> ch3_meet_choice
+
+~ ch3_meet_choice
+他站在摩托旁边，不知道该说什么。
+- 夜路不好跑，别去了。
+	do StoryState.set_flag("ch3_advised", true)
+	do StoryState.set_flag("ch3_branch", "advise")
+	兄弟: 知道知道。你跟老周一个口气。
+	兄弟: 等攒够钱，换辆新的。到时候你坐后头，我带你兜一圈。
+	他帮他把后座的绳子紧了紧，拍了拍车座。
+	=> END
+- （什么都不说，蹲下来，陪他把车修完）
+	do StoryState.set_flag("ch3_accompanied", true)
+	do StoryState.set_flag("ch3_silence", true)
+	do StoryState.set_flag("ch3_branch", "repair")
+	他蹲下来，递扳手，扶着车把。灯底下只有扳手碰铁的声音。
+	兄弟看了他一眼，笑了，低头接着拧螺丝。
+	两个人蹲在灯底下修车，修到夜深。车子最后着了，突突地响，像一句话只说了一半。
+	兄弟: 谢了。
+	if not StoryState.get_flag("gain_ch3_repair", false):
+		do StatsSystem.add_stat("奔波", 1)
+		do StoryState.set_flag("gain_ch3_repair", true)
+	修了一夜车，脚程比白天更稳了。
+	=> END
+- 先回摊上，帮母亲把明天的料备好。
+	do StoryState.set_flag("ch3_back_to_stall", true)
+	do StoryState.set_flag("ch3_branch", "stall")
+	他站起来，拍了拍裤子上的土。
+	他: 我先回摊上，明天一早还得支摊。
+	兄弟: 去吧去吧。秀才就是忙。明儿我给你带早点——哦不对，你家就是卖早点的。
+	两个人笑起来。他往回走的时候，听见身后摩托又踹了一脚，没着。
+	if not StoryState.get_flag("gain_ch3_stall", false):
+		do StatsSystem.add_stat("积蓄", 1)
+		do StoryState.set_flag("gain_ch3_stall", true)
+	回摊上备料，攒下的是一点实在的钱。
+	=> END
+- 刹车片都磨平了，我出钱给你换了吧。（积蓄） [if 积蓄 >= 5 and not StoryState.get_flag("ch3_brake_paid", false) /]
+	=> ch3_brake
+
+~ ch3_brake
+兄弟: 哎，不用不用，还能使。
+他: 磨平了就是磨平了。你夜里跑山路，刹不住怎么办。
+兄弟推了两回，推不过他，收下了。难得正经了一回。
+兄弟: ……谢了。
+do StatsSystem.add_stat("积蓄", -2)
+do StoryState.set_flag("ch3_brake_paid", true)
+=> ch3_meet_choice
+
+~ ch3_alley
+巷口的小黑板上，拼音擦了，换成了算术。一笔一划，还是很认真。
+羊角辫的小姑娘正扳着指头算数，算到一半，她弟弟跑过来，一把抢了粉笔，在黑板角上画了个歪歪扭扭的小人。
+青梅: 你给我回来！
+她把弟弟揪回去，粉笔抢回来，在黑板角上把小人擦掉，又补了一道题。
+青梅: 他就这样，闲不住。等他上了初中就好了。
+羊角辫的小姑娘偷偷笑，算对了那道题。
+do StoryState.set_flag("qingmei_brother_met", true)
+=> END
+
+~ ch3_zhou
+修车摊上，老周正给一辆自行车上油。兄弟的摩托停在一边，车把上搭着块抹布。
+他在旁边站了一会儿，老周抬头看了他一眼。
+老周: 坐。等啥等，随到随修。
+老周: 我年轻的时候也当过兵。回来那年，她家里差点把她另许了人。
+老周: 我连夜骑了四十里地，去把人接回来了。等？等就没了。
+他顿了顿，把扳手放下。
+老周: 你们现在的小孩，啥都往后放。往后放，放着放着就没了。
+他把手里的抹布递了过去。老周接过去，擦了擦手，低头继续上油。
+do StoryState.set_flag("zhou_backstory", true)
+=> END
+
+~ ch3_egg
+他回到摊子前的时候，兄弟正蹲在摊边吃东西，碗里是个卤蛋。
+母亲: 瘦了。吃，多吃一个。
+母亲又往他碗里夹了一个卤蛋，钱没收。
+兄弟: 阿姨你这卤蛋，比馆子里的香。
+母亲: 香就多吃。夜里跑车，肚里得有点东西。
+他站在一边看着，忽然觉得，摊子上的灯，比别处暖一点。
+=> END
+
+~ ch3_phone
+夜深了。摊子收了，灯也熄了，只剩屋里一盏。
+座机响了。他走过去，接起来。
+同学: 是我。我考上了，外地的。过几天就走。
+他: 这么快。
+同学: 你也加油。等你考上了，来找我玩。
+他: 好。到了写信。
+电话那头笑了，说一定。他放下听筒，手还按在听筒上，按了一会儿才松开。
+do StoryState.set_flag("ch3_classmate_left", true)
+=> END

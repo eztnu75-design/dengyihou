@@ -1,0 +1,270 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/street_ch4.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/hospital_bg.png" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/brother_idle.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/mother_hospital.png" id="6"]
+[ext_resource type="Script" path="res://scripts/ambient_npcs.gd" id="7"]
+
+[sub_resource type="RectangleShape2D" id="office_zone"]
+size = Vector2(170, 120)
+
+[sub_resource type="RectangleShape2D" id="bench_zone"]
+size = Vector2(170, 120)
+
+[sub_resource type="RectangleShape2D" id="ward_zone"]
+size = Vector2(170, 120)
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(1400, 40)
+
+[sub_resource type="RectangleShape2D" id="player_shape"]
+size = Vector2(26, 52)
+
+[node name="Act4Hospital" type="Node2D"]
+script = ExtResource("1")
+
+[node name="BgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+centered = false
+texture = ExtResource("4")
+
+
+[node name="AmbientNpcs" type="Node2D" parent="."]
+script = ExtResource("7")
+preset = "act4_hospital"
+[node name="BrotherSprite" type="Sprite2D" parent="."]
+position = Vector2(712, 395)
+scale = Vector2(1.962, 1.962)
+texture = ExtResource("5")
+
+[node name="MotherHospitalSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(825, 393)
+scale = Vector2(2.03, 2.03)
+texture = ExtResource("6")
+
+[node name="OfficeSpot" type="Area2D" parent="."]
+position = Vector2(380, 410)
+script = ExtResource("2")
+spot_id = "office"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OfficeSpot"]
+shape = SubResource("office_zone")
+
+[node name="OfficeLabel" type="Label" parent="."]
+offset_left = 296.0
+offset_top = 252.0
+offset_right = 464.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 18
+text = "护士站 · 缴费"
+horizontal_alignment = 1
+
+[node name="BenchSpot" type="Area2D" parent="."]
+position = Vector2(560, 410)
+script = ExtResource("2")
+spot_id = "bench"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BenchSpot"]
+shape = SubResource("bench_zone")
+
+[node name="BenchLabel" type="Label" parent="."]
+offset_left = 476.0
+offset_top = 318.0
+offset_right = 644.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 18
+text = "走廊长椅"
+horizontal_alignment = 1
+
+[node name="WardSpot" type="Area2D" parent="."]
+position = Vector2(825, 410)
+script = ExtResource("2")
+spot_id = "ward"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WardSpot"]
+shape = SubResource("ward_zone")
+
+[node name="WardLabel" type="Label" parent="."]
+offset_left = 741.0
+offset_top = 236.0
+offset_right = 909.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 18
+text = "病房"
+horizontal_alignment = 1
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(576, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 420)
+script = ExtResource("3")
+depth_band_enabled = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Body" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(0, -30)
+scale = Vector2(2, 2)
+
+[node name="PromptLayer" type="CanvasLayer" parent="."]
+
+[node name="InteractPrompt" type="Label" parent="PromptLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = 190.0
+offset_right = 90.0
+offset_bottom = 214.0
+theme_override_font_sizes/font_size = 20
+text = "按 E 互动"
+horizontal_alignment = 1
+
+[node name="ChapterCard" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Dim" type="ColorRect" parent="ChapterCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.88)
+
+[node name="Center" type="CenterContainer" parent="ChapterCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ChapterCard/Center"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ChapterTitle" type="Label" parent="ChapterCard/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 44
+text = "第四章 · 医院"
+horizontal_alignment = 1
+
+[node name="ChapterSub" type="Label" parent="ChapterCard/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "春末 · 县医院"
+horizontal_alignment = 1
+
+[node name="EndCard" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Dim" type="ColorRect" parent="EndCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.82)
+
+[node name="Center" type="CenterContainer" parent="EndCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="EndCard/Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EndTitle" type="Label" parent="EndCard/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "第四章 完"
+horizontal_alignment = 1
+
+[node name="EndHearsay" type="Label" parent="EndCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+theme_override_font_sizes/font_size = 20
+text = "（听说）"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="EndHook" type="Label" parent="EndCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="EndNote" type="Label" parent="EndCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "有些事，要到后来才知道。"
+horizontal_alignment = 1
+
+[node name="EndButton" type="Button" parent="EndCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "回到标题"
+
+[node name="OtherSideCard" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+
+[node name="Dim" type="ColorRect" parent="OtherSideCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.9)
+
+[node name="Center" type="CenterContainer" parent="OtherSideCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="OtherSideCard/Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="OtherSideTitle" type="Label" parent="OtherSideCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "另一边 · 四"
+horizontal_alignment = 1
+
+[node name="OtherSideBody" type="Label" parent="OtherSideCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+theme_override_font_sizes/font_size = 20
+text = "那天夜里，老周回到家，把工具箱底的钱都拿出来，数了一遍。
+数完，他又放回去一半。
+不是舍不得——钱给得太多，她知道了，不肯要。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="OtherSideButton" type="Button" parent="OtherSideCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "回到标题"

@@ -1,0 +1,258 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/pause_layer.gd" id="1"]
+
+[node name="PauseLayer" type="CanvasLayer"]
+process_mode = 3
+layer = 90
+script = ExtResource("1")
+
+[node name="UI" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dim" type="ColorRect" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.55)
+
+[node name="Center" type="CenterContainer" parent="UI"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainPanel" type="PanelContainer" parent="UI/Center"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="MainVBox" type="VBoxContainer" parent="UI/Center/MainPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PauseTitle" type="Label" parent="UI/Center/MainPanel/MainVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "暂停"
+horizontal_alignment = 1
+
+[node name="ResumeButton" type="Button" parent="UI/Center/MainPanel/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "继续游戏"
+
+[node name="SaveButton" type="Button" parent="UI/Center/MainPanel/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "存档"
+
+[node name="LogButton" type="Button" parent="UI/Center/MainPanel/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "对话回看"
+
+[node name="SettingsButton" type="Button" parent="UI/Center/MainPanel/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "设置"
+
+[node name="QuitToTitleButton" type="Button" parent="UI/Center/MainPanel/MainVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 0)
+layout_mode = 2
+text = "回到标题"
+
+[node name="PauseHint" type="Label" parent="UI/Center/MainPanel/MainVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.70, 0.66, 1)
+theme_override_font_sizes/font_size = 16
+text = "Esc 继续 · L 对话回看"
+horizontal_alignment = 1
+
+[node name="SlotsPanel" type="PanelContainer" parent="UI/Center"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="SlotsVBox" type="VBoxContainer" parent="UI/Center/SlotsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SlotsBackButton" type="Button" parent="UI/Center/SlotsPanel/SlotsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← 返回"
+
+[node name="SlotsTitle" type="Label" parent="UI/Center/SlotsPanel/SlotsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "存档"
+horizontal_alignment = 1
+
+[node name="SlotRows" type="VBoxContainer" parent="UI/Center/SlotsPanel/SlotsVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 0)
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SlotsStatus" type="Label" parent="UI/Center/SlotsPanel/SlotsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = ""
+
+
+[node name="SettingsPanel" type="PanelContainer" parent="UI/Center"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="SettingsVBox" type="VBoxContainer" parent="UI/Center/SettingsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SettingsBackButton" type="Button" parent="UI/Center/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← 返回"
+
+[node name="SettingsTitle" type="Label" parent="UI/Center/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "设置"
+horizontal_alignment = 1
+
+[node name="SpeedRow" type="HBoxContainer" parent="UI/Center/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SpeedLabel" type="Label" parent="UI/Center/SettingsPanel/SettingsVBox/SpeedRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "文字速度"
+
+[node name="SpeedSlow" type="Button" parent="UI/Center/SettingsPanel/SettingsVBox/SpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "慢"
+
+[node name="SpeedNormal" type="Button" parent="UI/Center/SettingsPanel/SettingsVBox/SpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "标准"
+
+[node name="SpeedFast" type="Button" parent="UI/Center/SettingsPanel/SettingsVBox/SpeedRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "快"
+
+[node name="VolumeRow" type="HBoxContainer" parent="UI/Center/SettingsPanel/SettingsVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VolumeLabel" type="Label" parent="UI/Center/SettingsPanel/SettingsVBox/VolumeRow"]
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "主音量"
+
+[node name="VolumeSlider" type="HSlider" parent="UI/Center/SettingsPanel/SettingsVBox/VolumeRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 80.0
+
+[node name="FullscreenCheck" type="CheckBox" parent="UI/Center/SettingsPanel/SettingsVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "全屏显示"
+
+
+[node name="LogPanel" type="PanelContainer" parent="UI/Center"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="LogVBox" type="VBoxContainer" parent="UI/Center/LogPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LogCloseButton" type="Button" parent="UI/Center/LogPanel/LogVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "← 返回"
+
+[node name="LogTitle" type="Label" parent="UI/Center/LogPanel/LogVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "对话回看"
+horizontal_alignment = 1
+
+[node name="LogScroll" type="ScrollContainer" parent="UI/Center/LogPanel/LogVBox"]
+custom_minimum_size = Vector2(680, 380)
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="LogLabel" type="Label" parent="UI/Center/LogPanel/LogVBox/LogScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = ""
+autowrap_mode = 2
+
+
+[node name="MenuButton" type="Button" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -72.0
+offset_right = 120.0
+offset_bottom = -16.0
+grow_vertical = 0
+text = "菜单"
+
+[node name="ToastPanel" type="PanelContainer" parent="."]
+unique_name_in_owner = true
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -158.0
+offset_top = 18.0
+offset_right = -24.0
+offset_bottom = 60.0
+grow_horizontal = 0
+mouse_filter = 2
+
+[node name="ToastLabel" type="Label" parent="ToastPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_font_sizes/font_size = 16
+text = "已保存"
+horizontal_alignment = 1

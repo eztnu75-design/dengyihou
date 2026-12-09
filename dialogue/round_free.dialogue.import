@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://c1cmwlljipki1"
+path="res://.godot/imported/round_free.dialogue-b5e322fb516b9f89e85310d19b0c7880.tres"
+
+[deps]
+
+source_file="res://dialogue/round_free.dialogue"
+dest_files=["res://.godot/imported/round_free.dialogue-b5e322fb516b9f89e85310d19b0c7880.tres"]
+
+[params]
+
+defaults=true

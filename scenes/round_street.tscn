@@ -1,0 +1,2087 @@
+[gd_scene load_steps=49 format=3]
+
+[ext_resource type="Script" path="res://scripts/round_hub.gd" id="1"]
+[ext_resource type="Script" path="res://scripts/street_art.gd" id="2"]
+[ext_resource type="Script" path="res://scripts/interactable.gd" id="3"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/mother_idle.png" id="5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/stall_breakfast.png" id="6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/laozhou_idle.png" id="7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/street_bg.png" id="8"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/blackboard.png" id="9"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/qingmei_idle.png" id="10"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/brother_idle.png" id="11"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/motorcycle.png" id="12"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/hospital_bg.png" id="13"]
+[ext_resource type="Script" path="res://scripts/phone_ui.gd" id="14"]
+[ext_resource type="Script" path="res://scripts/phone_skin.gd" id="21"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/station_bg.png" id="15"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/room_bg.png" id="16"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/partner_idle.png" id="17"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/mother_hospital.png" id="18"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/brother_ward.png" id="19"]
+[ext_resource type="Script" path="res://scripts/ambient_npcs.gd" id="20"]
+[ext_resource type="Script" path="res://scripts/map_canvas.gd" id="22"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/home_bg.png" id="23"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/school_bg.png" id="24"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/county_bg.png" id="25"]
+[ext_resource type="Texture2D" path="res://assets/sprites/scene/city_bg.png" id="26"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_tofu.png" id="27"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_wu.png" id="28"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_qin.png" id="29"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_jiang.png" id="30"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_zheng.png" id="31"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_feng.png" id="32"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_guo.png" id="33"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_ma.png" id="34"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_zhu.png" id="35"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_yang.png" id="36"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/npc_shen.png" id="37"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/suyang_idle.png" id="38"]
+[ext_resource type="Texture2D" path="res://assets/sprites/npc/landlord_idle.png" id="39"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pets/pet_cat.png" id="40"]
+[ext_resource type="Texture2D" path="res://assets/sprites/pets/pet_dog.png" id="41"]
+
+[sub_resource type="StyleBoxFlat" id="topbar_panel"]
+bg_color = Color(0.1, 0.14, 0.13, 0.98)
+border_width_bottom = 1
+border_color = Color(0.35, 0.42, 0.39, 1)
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+
+[sub_resource type="RectangleShape2D" id="stall_zone"]
+size = Vector2(170, 120)
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(1400, 40)
+
+[sub_resource type="RectangleShape2D" id="player_shape"]
+size = Vector2(26, 52)
+
+[sub_resource type="RectangleShape2D" id="stall_zone2"]
+size = Vector2(170, 120)
+
+[sub_resource type="RectangleShape2D" id="alley_zone"]
+size = Vector2(170, 120)
+
+[sub_resource type="RectangleShape2D" id="gate_zone"]
+size = Vector2(100, 120)
+
+[sub_resource type="RectangleShape2D" id="homein_zone"]
+size = Vector2(130, 120)
+
+[sub_resource type="RectangleShape2D" id="homein_box_zone"]
+size = Vector2(100, 120)
+
+[sub_resource type="RectangleShape2D" id="homein_table_zone"]
+size = Vector2(104, 120)
+
+[sub_resource type="RectangleShape2D" id="homein_desk_zone"]
+size = Vector2(80, 120)
+
+[sub_resource type="RectangleShape2D" id="pharmacy_zone"]
+size = Vector2(84, 120)
+
+[node name="RoundStreet" type="Node2D"]
+script = ExtResource("1")
+
+[node name="BgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+centered = false
+texture = ExtResource("8")
+
+
+[node name="AmbientNpcs" type="Node2D" parent="."]
+script = ExtResource("20")
+[node name="StreetArt" type="Node2D" parent="."]
+script = ExtResource("2")
+
+[node name="BlackboardSprite" type="Sprite2D" parent="."]
+position = Vector2(980, 402)
+scale = Vector2(2, 2)
+texture = ExtResource("9")
+
+[node name="QingmeiSprite" type="Sprite2D" parent="."]
+position = Vector2(890, 394)
+scale = Vector2(2, 2)
+texture = ExtResource("10")
+
+[node name="BlackboardText" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 934.0
+offset_top = 360.0
+offset_right = 1028.0
+offset_bottom = 416.0
+theme_override_colors/font_color = Color(0.93, 0.96, 0.92, 0.92)
+theme_override_font_sizes/font_size = 14
+text = "b  p  m  f
+d  t  n  l
+ā  á  ǎ  à"
+
+[node name="BlackboardMathText" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 934.0
+offset_top = 360.0
+offset_right = 1028.0
+offset_bottom = 416.0
+theme_override_colors/font_color = Color(0.93, 0.96, 0.92, 0.92)
+theme_override_font_sizes/font_size = 14
+text = "1+1=2
+2+2=4
+3+3=6"
+
+[node name="MotherSprite" type="Sprite2D" parent="."]
+position = Vector2(308, 404)
+scale = Vector2(2, 2)
+texture = ExtResource("5")
+
+[node name="StallSprite" type="Sprite2D" parent="."]
+position = Vector2(300, 375)
+scale = Vector2(2, 2)
+texture = ExtResource("6")
+
+[node name="LaozhouSprite" type="Sprite2D" parent="."]
+position = Vector2(695, 394)
+scale = Vector2(2, 2)
+texture = ExtResource("7")
+
+[node name="MotorcycleSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(585, 411)
+scale = Vector2(2, 2)
+texture = ExtResource("12")
+
+[node name="BrotherSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(745, 394)
+scale = Vector2(2, 2)
+texture = ExtResource("11")
+
+[node name="HospitalBgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+visible = false
+centered = false
+z_index = -1
+texture = ExtResource("13")
+
+[node name="HospitalBrotherSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(712, 395)
+scale = Vector2(1.962, 1.962)
+texture = ExtResource("11")
+
+[node name="HospitalMotherSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(825, 393)
+scale = Vector2(2.03, 2.03)
+texture = ExtResource("18")
+
+[node name="BrotherWardSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(712, 405)
+scale = Vector2(1.962, 1.962)
+texture = ExtResource("19")
+
+[node name="StationBgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+visible = false
+centered = false
+z_index = -1
+texture = ExtResource("15")
+
+[node name="StationQingmeiSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(700, 394)
+scale = Vector2(2, 2)
+texture = ExtResource("10")
+
+[node name="RoomBgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+visible = false
+centered = false
+z_index = -1
+texture = ExtResource("16")
+
+[node name="HomeInBgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+visible = false
+centered = false
+z_index = -1
+texture = ExtResource("23")
+
+[node name="SchoolBgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+visible = false
+centered = false
+z_index = -1
+texture = ExtResource("24")
+
+[node name="CountyBgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+visible = false
+centered = false
+z_index = -1
+texture = ExtResource("25")
+
+[node name="CityBgSprite" type="Sprite2D" parent="."]
+position = Vector2(-288, 0)
+visible = false
+centered = false
+z_index = -1
+texture = ExtResource("26")
+
+[node name="PartnerSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(760, 394)
+scale = Vector2(2, 2)
+texture = ExtResource("17")
+
+[node name="BlackboardLastText" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+offset_left = 934.0
+offset_top = 360.0
+offset_right = 1028.0
+offset_bottom = 416.0
+theme_override_colors/font_color = Color(0.93, 0.96, 0.92, 0.92)
+theme_override_font_sizes/font_size = 16
+text = "好好读书"
+
+[node name="BreakfastStall" type="Area2D" parent="."]
+position = Vector2(300, 410)
+script = ExtResource("3")
+spot_id = "breakfast"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BreakfastStall"]
+shape = SubResource("stall_zone")
+
+[node name="BreakfastLabel" type="Label" parent="."]
+offset_left = 232.0
+offset_top = 266.0
+offset_right = 368.0
+offset_bottom = 290.0
+theme_override_font_sizes/font_size = 18
+text = "早点摊"
+horizontal_alignment = 1
+
+[node name="RepairStall" type="Area2D" parent="."]
+position = Vector2(640, 410)
+script = ExtResource("3")
+spot_id = "repair"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RepairStall"]
+shape = SubResource("stall_zone2")
+
+[node name="RepairLabel" type="Label" parent="."]
+offset_left = 560.0
+offset_top = 300.0
+offset_right = 720.0
+offset_bottom = 324.0
+theme_override_font_sizes/font_size = 18
+text = "修车摊 · 老周"
+horizontal_alignment = 1
+
+[node name="AlleySpot" type="Area2D" parent="."]
+position = Vector2(980, 410)
+script = ExtResource("3")
+spot_id = "alley"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AlleySpot"]
+shape = SubResource("alley_zone")
+
+[node name="AlleyLabel" type="Label" parent="."]
+offset_left = 896.0
+offset_top = 290.0
+offset_right = 1064.0
+offset_bottom = 314.0
+theme_override_font_sizes/font_size = 18
+text = "巷口 · 小黑板"
+horizontal_alignment = 1
+
+[node name="OfficeSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(380, 410)
+script = ExtResource("3")
+spot_id = "office"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OfficeSpot"]
+shape = SubResource("stall_zone")
+
+[node name="OfficeLabel" type="Label" parent="."]
+visible = false
+offset_left = 296.0
+offset_top = 252.0
+offset_right = 464.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 18
+text = "护士站 · 缴费"
+horizontal_alignment = 1
+
+[node name="BenchSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(560, 410)
+script = ExtResource("3")
+spot_id = "bench"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BenchSpot"]
+shape = SubResource("stall_zone2")
+
+[node name="BenchLabel" type="Label" parent="."]
+visible = false
+offset_left = 476.0
+offset_top = 318.0
+offset_right = 644.0
+offset_bottom = 342.0
+theme_override_font_sizes/font_size = 18
+text = "走廊长椅"
+horizontal_alignment = 1
+
+[node name="WardSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(825, 410)
+script = ExtResource("3")
+spot_id = "ward"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WardSpot"]
+shape = SubResource("alley_zone")
+
+[node name="WardLabel" type="Label" parent="."]
+visible = false
+offset_left = 741.0
+offset_top = 236.0
+offset_right = 909.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 18
+text = "病房"
+horizontal_alignment = 1
+
+[node name="StationSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(576, 410)
+script = ExtResource("3")
+spot_id = "station"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StationSpot"]
+shape = SubResource("stall_zone")
+
+[node name="StationLabel" type="Label" parent="."]
+visible = false
+offset_left = 492.0
+offset_top = 252.0
+offset_right = 660.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 18
+text = "车站 · 站台"
+horizontal_alignment = 1
+
+[node name="RoomSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(400, 410)
+script = ExtResource("3")
+spot_id = "room"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RoomSpot"]
+shape = SubResource("stall_zone")
+
+[node name="RoomLabel" type="Label" parent="."]
+visible = false
+offset_left = 316.0
+offset_top = 236.0
+offset_right = 484.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 18
+text = "老屋"
+horizontal_alignment = 1
+
+[node name="HomeInDoorSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(135, 410)
+script = ExtResource("3")
+spot_id = "homein_door"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HomeInDoorSpot"]
+shape = SubResource("homein_zone")
+
+[node name="HomeInDoorLabel" type="Label" parent="."]
+visible = false
+offset_left = 71.0
+offset_top = 282.0
+offset_right = 199.0
+offset_bottom = 306.0
+theme_override_font_sizes/font_size = 18
+text = "门口"
+horizontal_alignment = 1
+
+[node name="HomeInBoxSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(512, 410)
+script = ExtResource("3")
+spot_id = "homein_box"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HomeInBoxSpot"]
+shape = SubResource("homein_box_zone")
+
+[node name="HomeInBoxLabel" type="Label" parent="."]
+visible = false
+offset_left = 448.0
+offset_top = 326.0
+offset_right = 576.0
+offset_bottom = 350.0
+theme_override_font_sizes/font_size = 18
+text = "铁盒"
+horizontal_alignment = 1
+
+[node name="HomeInBedSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(340, 410)
+script = ExtResource("3")
+spot_id = "homein_bed"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HomeInBedSpot"]
+shape = SubResource("homein_zone")
+
+[node name="HomeInBedLabel" type="Label" parent="."]
+visible = false
+offset_left = 276.0
+offset_top = 276.0
+offset_right = 404.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 18
+text = "床"
+horizontal_alignment = 1
+
+[node name="HomeInTableSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(668, 410)
+script = ExtResource("3")
+spot_id = "homein_table"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HomeInTableSpot"]
+shape = SubResource("homein_table_zone")
+
+[node name="HomeInTableLabel" type="Label" parent="."]
+visible = false
+offset_left = 604.0
+offset_top = 368.0
+offset_right = 732.0
+offset_bottom = 392.0
+theme_override_font_sizes/font_size = 18
+text = "饭桌"
+horizontal_alignment = 1
+
+[node name="HomeInDeskSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(792, 410)
+script = ExtResource("3")
+spot_id = "homein_desk"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HomeInDeskSpot"]
+shape = SubResource("homein_desk_zone")
+
+[node name="HomeInDeskLabel" type="Label" parent="."]
+visible = false
+offset_left = 728.0
+offset_top = 276.0
+offset_right = 856.0
+offset_bottom = 300.0
+theme_override_font_sizes/font_size = 18
+text = "书桌"
+horizontal_alignment = 1
+
+[node name="SchoolBuildingSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(592, 410)
+script = ExtResource("3")
+spot_id = "school_building"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SchoolBuildingSpot"]
+shape = SubResource("homein_zone")
+
+[node name="SchoolBuildingLabel" type="Label" parent="."]
+visible = false
+offset_left = 528.0
+offset_top = 296.0
+offset_right = 656.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "教学楼"
+horizontal_alignment = 1
+
+[node name="SchoolYardSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(960, 410)
+script = ExtResource("3")
+spot_id = "school_yard"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SchoolYardSpot"]
+shape = SubResource("homein_zone")
+
+[node name="SchoolYardLabel" type="Label" parent="."]
+visible = false
+offset_left = 896.0
+offset_top = 296.0
+offset_right = 1024.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "操场"
+horizontal_alignment = 1
+
+[node name="SchoolGateSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(125, 410)
+script = ExtResource("3")
+spot_id = "school_gate"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SchoolGateSpot"]
+shape = SubResource("gate_zone")
+
+[node name="SchoolGateLabel" type="Label" parent="."]
+visible = false
+offset_left = 61.0
+offset_top = 296.0
+offset_right = 189.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "校门口"
+horizontal_alignment = 1
+
+[node name="CountyJobSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(210, 410)
+script = ExtResource("3")
+spot_id = "county_job"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CountyJobSpot"]
+shape = SubResource("gate_zone")
+
+[node name="CountyJobLabel" type="Label" parent="."]
+visible = false
+offset_left = 146.0
+offset_top = 296.0
+offset_right = 274.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "打工店"
+horizontal_alignment = 1
+
+[node name="CountyStreetSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(450, 410)
+script = ExtResource("3")
+spot_id = "county_street"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CountyStreetSpot"]
+shape = SubResource("homein_zone")
+
+[node name="CountyStreetLabel" type="Label" parent="."]
+visible = false
+offset_left = 386.0
+offset_top = 296.0
+offset_right = 514.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "街面"
+horizontal_alignment = 1
+
+[node name="CountyHospitalSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(715, 410)
+script = ExtResource("3")
+spot_id = "county_hospital"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CountyHospitalSpot"]
+shape = SubResource("homein_zone")
+
+[node name="CountyHospitalLabel" type="Label" parent="."]
+visible = false
+offset_left = 651.0
+offset_top = 296.0
+offset_right = 779.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "医院"
+horizontal_alignment = 1
+
+[node name="CountyStationSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(1040, 410)
+script = ExtResource("3")
+spot_id = "county_station"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CountyStationSpot"]
+shape = SubResource("homein_zone")
+
+[node name="CountyStationLabel" type="Label" parent="."]
+visible = false
+offset_left = 976.0
+offset_top = 296.0
+offset_right = 1104.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "车站"
+horizontal_alignment = 1
+
+[node name="CountyPharmacySpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(830, 410)
+script = ExtResource("3")
+spot_id = "county_pharmacy"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CountyPharmacySpot"]
+shape = SubResource("pharmacy_zone")
+
+[node name="CountyPharmacyLabel" type="Label" parent="."]
+visible = false
+offset_left = 766.0
+offset_top = 296.0
+offset_right = 894.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "药店"
+horizontal_alignment = 1
+
+[node name="CountyPetshopSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(330, 410)
+script = ExtResource("3")
+spot_id = "county_petshop"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CountyPetshopSpot"]
+shape = SubResource("pharmacy_zone")
+
+[node name="CountyPetshopLabel" type="Label" parent="."]
+visible = false
+offset_left = 266.0
+offset_top = 296.0
+offset_right = 394.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "宠物店"
+horizontal_alignment = 1
+
+[node name="CityHomeSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(187, 410)
+script = ExtResource("3")
+spot_id = "city_home"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CityHomeSpot"]
+shape = SubResource("gate_zone")
+
+[node name="CityHomeLabel" type="Label" parent="."]
+visible = false
+offset_left = 123.0
+offset_top = 296.0
+offset_right = 251.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "出租屋"
+horizontal_alignment = 1
+
+[node name="CityJobSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(315, 410)
+script = ExtResource("3")
+spot_id = "city_job"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CityJobSpot"]
+shape = SubResource("gate_zone")
+
+[node name="CityJobLabel" type="Label" parent="."]
+visible = false
+offset_left = 251.0
+offset_top = 296.0
+offset_right = 379.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "打工地"
+horizontal_alignment = 1
+
+[node name="CityFairSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(547, 410)
+script = ExtResource("3")
+spot_id = "city_fair"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CityFairSpot"]
+shape = SubResource("homein_zone")
+
+[node name="CityFairLabel" type="Label" parent="."]
+visible = false
+offset_left = 483.0
+offset_top = 296.0
+offset_right = 611.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "招聘会"
+horizontal_alignment = 1
+
+[node name="CityDinnerSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(731, 410)
+script = ExtResource("3")
+spot_id = "city_dinner"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CityDinnerSpot"]
+shape = SubResource("gate_zone")
+
+[node name="CityDinnerLabel" type="Label" parent="."]
+visible = false
+offset_left = 667.0
+offset_top = 296.0
+offset_right = 795.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "饭店"
+horizontal_alignment = 1
+
+[node name="CityStreetSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(1000, 410)
+script = ExtResource("3")
+spot_id = "city_street"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CityStreetSpot"]
+shape = SubResource("homein_zone")
+
+[node name="CityStreetLabel" type="Label" parent="."]
+visible = false
+offset_left = 936.0
+offset_top = 296.0
+offset_right = 1064.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "街面"
+horizontal_alignment = 1
+
+[node name="CityGymSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(90, 410)
+script = ExtResource("3")
+spot_id = "city_gym"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CityGymSpot"]
+shape = SubResource("pharmacy_zone")
+
+[node name="CityGymLabel" type="Label" parent="."]
+visible = false
+offset_left = 26.0
+offset_top = 296.0
+offset_right = 154.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "健身房"
+horizontal_alignment = 1
+
+[node name="HospitalSpot" type="Area2D" parent="."]
+position = Vector2(1105, 410)
+script = ExtResource("3")
+spot_id = "hospitalgate"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HospitalSpot"]
+shape = SubResource("gate_zone")
+
+[node name="HospitalGateLabel" type="Label" parent="."]
+offset_left = 1028.0
+offset_top = 300.0
+offset_right = 1150.0
+offset_bottom = 324.0
+theme_override_font_sizes/font_size = 18
+text = "县医院"
+horizontal_alignment = 1
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(576, 470)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="NpcTofuSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(505, 398)
+scale = Vector2(2, 2)
+texture = ExtResource("27")
+
+[node name="NpcTofuSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(505, 410)
+script = ExtResource("3")
+spot_id = "npc_tofu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcTofuSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcTofuLabel" type="Label" parent="."]
+visible = false
+offset_left = 415.0
+offset_top = 262.0
+offset_right = 575.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 18
+text = "豆腐摊 · 孙桂芳"
+horizontal_alignment = 1
+
+[node name="NpcWuSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(845, 402)
+scale = Vector2(2, 2)
+texture = ExtResource("28")
+
+[node name="NpcWuSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(850, 410)
+script = ExtResource("3")
+spot_id = "npc_wu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcWuSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcWuLabel" type="Label" parent="."]
+visible = false
+offset_left = 758.0
+offset_top = 262.0
+offset_right = 918.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 18
+text = "巷口 · 吴奶奶"
+horizontal_alignment = 1
+
+[node name="NpcQinSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(230, 432)
+scale = Vector2(2, 2)
+texture = ExtResource("29")
+
+[node name="NpcQinSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(230, 410)
+script = ExtResource("3")
+spot_id = "npc_qin"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcQinSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcQinLabel" type="Label" parent="."]
+visible = false
+offset_left = 165.0
+offset_top = 262.0
+offset_right = 325.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 18
+text = "校门口 · 秦大爷"
+horizontal_alignment = 1
+
+[node name="NpcJiangSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(700, 432)
+scale = Vector2(2, 2)
+texture = ExtResource("30")
+
+[node name="NpcJiangSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(700, 410)
+script = ExtResource("3")
+spot_id = "npc_jiang"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcJiangSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcJiangLabel" type="Label" parent="."]
+visible = false
+offset_left = 625.0
+offset_top = 262.0
+offset_right = 785.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 18
+text = "教学楼 · 蒋老师"
+horizontal_alignment = 1
+
+[node name="NpcZhengSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(580, 398)
+scale = Vector2(2, 2)
+texture = ExtResource("31")
+
+[node name="NpcZhengSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(580, 410)
+script = ExtResource("3")
+spot_id = "npc_zheng"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcZhengSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcZhengLabel" type="Label" parent="."]
+visible = false
+offset_left = 500.0
+offset_top = 262.0
+offset_right = 660.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 18
+text = "报刊亭 · 郑秀英"
+horizontal_alignment = 1
+
+[node name="NpcFengSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(930, 394)
+scale = Vector2(2, 2)
+texture = ExtResource("32")
+
+[node name="NpcFengSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(930, 410)
+script = ExtResource("3")
+spot_id = "npc_feng"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcFengSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcFengLabel" type="Label" parent="."]
+visible = false
+offset_left = 845.0
+offset_top = 262.0
+offset_right = 1005.0
+offset_bottom = 286.0
+theme_override_font_sizes/font_size = 18
+text = "车站入口 · 冯兰"
+horizontal_alignment = 1
+
+[node name="NpcGuoSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(240, 400)
+scale = Vector2(1.781, 1.781)
+texture = ExtResource("33")
+
+[node name="NpcGuoSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(240, 410)
+script = ExtResource("3")
+spot_id = "npc_guo"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcGuoSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcGuoLabel" type="Label" parent="."]
+visible = false
+offset_left = 160.0
+offset_top = 296.0
+offset_right = 320.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "护士站 · 郭晓梅"
+horizontal_alignment = 1
+
+[node name="NpcMaSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(690, 399)
+scale = Vector2(1.954, 1.954)
+texture = ExtResource("34")
+
+[node name="NpcMaSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(690, 410)
+script = ExtResource("3")
+spot_id = "npc_ma"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcMaSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcMaLabel" type="Label" parent="."]
+visible = false
+offset_left = 610.0
+offset_top = 290.0
+offset_right = 770.0
+offset_bottom = 314.0
+theme_override_font_sizes/font_size = 18
+text = "长椅 · 马长顺"
+horizontal_alignment = 1
+
+[node name="NpcZhuSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(450, 398)
+scale = Vector2(2, 2)
+texture = ExtResource("35")
+
+[node name="NpcZhuSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(440, 410)
+script = ExtResource("3")
+spot_id = "npc_zhu"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcZhuSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcZhuLabel" type="Label" parent="."]
+visible = false
+offset_left = 370.0
+offset_top = 296.0
+offset_right = 530.0
+offset_bottom = 320.0
+theme_override_font_sizes/font_size = 18
+text = "站台 · 朱阿姨"
+horizontal_alignment = 1
+
+[node name="NpcYangSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(420, 394)
+scale = Vector2(2, 2)
+texture = ExtResource("36")
+
+[node name="NpcYangSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(420, 410)
+script = ExtResource("3")
+spot_id = "npc_yang"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcYangSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcYangLabel" type="Label" parent="."]
+visible = false
+offset_left = 340.0
+offset_top = 252.0
+offset_right = 500.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 18
+text = "小卖部 · 杨丽华"
+horizontal_alignment = 1
+
+[node name="NpcShenSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(648, 400)
+scale = Vector2(2, 2)
+texture = ExtResource("37")
+
+[node name="NpcShenSpot" type="Area2D" parent="."]
+visible = false
+position = Vector2(648, 410)
+script = ExtResource("3")
+spot_id = "npc_shen"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="NpcShenSpot"]
+shape = SubResource("gate_zone")
+
+[node name="NpcShenLabel" type="Label" parent="."]
+visible = false
+offset_left = 568.0
+offset_top = 252.0
+offset_right = 728.0
+offset_bottom = 276.0
+theme_override_font_sizes/font_size = 18
+text = "招聘会 · 沈建平"
+horizontal_alignment = 1
+
+[node name="SuyangSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(1005, 408)
+scale = Vector2(2, 2)
+texture = ExtResource("38")
+
+[node name="LandlordSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(150, 398)
+scale = Vector2(2, 2)
+texture = ExtResource("39")
+
+[node name="PetCatSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(700, 436)
+scale = Vector2(2, 2)
+texture = ExtResource("40")
+
+[node name="PetDogSprite" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(185, 433)
+scale = Vector2(2, 2)
+texture = ExtResource("41")
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(120, 420)
+script = ExtResource("4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+shape = SubResource("player_shape")
+
+[node name="Body" type="AnimatedSprite2D" parent="Player"]
+position = Vector2(0, -30)
+scale = Vector2(2, 2)
+
+[node name="PromptLayer" type="CanvasLayer" parent="."]
+
+[node name="InteractPrompt" type="Label" parent="PromptLayer"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = 190.0
+offset_right = 90.0
+offset_bottom = 214.0
+theme_override_font_sizes/font_size = 20
+text = "按 E 互动"
+horizontal_alignment = 1
+
+
+[node name="HomeSpot" type="Area2D" parent="."]
+position = Vector2(110, 410)
+script = ExtResource("3")
+spot_id = "home"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HomeSpot"]
+shape = SubResource("stall_zone")
+
+[node name="HomeLabel" type="Label" parent="."]
+offset_left = 42.0
+offset_top = 300.0
+offset_right = 178.0
+offset_bottom = 324.0
+theme_override_font_sizes/font_size = 18
+text = "家"
+horizontal_alignment = 1
+
+[node name="SimpleView" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Bg" type="ColorRect" parent="SimpleView"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.12, 0.13, 0.15, 1)
+
+[node name="Center" type="CenterContainer" parent="SimpleView"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="SimpleView/Center"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SimpleTitle" type="Label" parent="SimpleView/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "学校"
+horizontal_alignment = 1
+
+[node name="SimpleFlavor" type="Label" parent="SimpleView/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(720, 0)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SimpleNote" type="Label" parent="SimpleView/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "（在这里做的事，照样记进这一回合。）"
+horizontal_alignment = 1
+
+[node name="SimpleActions" type="VBoxContainer" parent="SimpleView/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="RoundHUD" type="CanvasLayer" parent="."]
+
+[node name="TopBar" type="PanelContainer" parent="RoundHUD"]
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("topbar_panel")
+
+[node name="Rows" type="VBoxContainer" parent="RoundHUD/TopBar"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="RowTop" type="HBoxContainer" parent="RoundHUD/TopBar/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="RoundLabel" type="Label" parent="RoundHUD/TopBar/Rows/RowTop"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "时期一 · 高三　第 1 回合"
+
+[node name="RegionLabel" type="Label" parent="RoundHUD/TopBar/Rows/RowTop"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "老街"
+
+[node name="Spacer" type="Control" parent="RoundHUD/TopBar/Rows/RowTop"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MapButton" type="Button" parent="RoundHUD/TopBar/Rows/RowTop"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "地图"
+
+[node name="NotebookButton" type="Button" parent="RoundHUD/TopBar/Rows/RowTop"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "记事本"
+
+[node name="EndRoundButton" type="Button" parent="RoundHUD/TopBar/Rows/RowTop"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "结束回合"
+
+[node name="RowStats" type="HBoxContainer" parent="RoundHUD/TopBar/Rows"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StaminaLabel" type="Label" parent="RoundHUD/TopBar/Rows/RowStats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "体力 100/100"
+
+[node name="StaminaBar" type="ProgressBar" parent="RoundHUD/TopBar/Rows/RowStats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 18)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="Gap1" type="Control" parent="RoundHUD/TopBar/Rows/RowStats"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="HealthLabel" type="Label" parent="RoundHUD/TopBar/Rows/RowStats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "健康 100/100"
+
+[node name="HealthBar" type="ProgressBar" parent="RoundHUD/TopBar/Rows/RowStats"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 18)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 100.0
+value = 100.0
+show_percentage = false
+
+[node name="Gap2" type="Control" parent="RoundHUD/TopBar/Rows/RowStats"]
+custom_minimum_size = Vector2(10, 0)
+layout_mode = 2
+
+[node name="StatsLabel" type="Label" parent="RoundHUD/TopBar/Rows/RowStats"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "察言 0 · 开口 0 · 奔波 0 · 积蓄 0 · 魅力 0 · 智力 0 · 心智 0"
+
+[node name="Spacer2" type="Control" parent="RoundHUD/TopBar/Rows/RowStats"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HealthNote" type="Label" parent="RoundHUD"]
+unique_name_in_owner = true
+visible = false
+offset_left = 596.0
+offset_top = 102.0
+offset_right = 812.0
+offset_bottom = 126.0
+theme_override_font_sizes/font_size = 16
+mouse_filter = 2
+text = "身子骨撑不住了"
+
+[node name="MapPanel" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Dim" type="ColorRect" parent="MapPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.85)
+[node name="Center" type="CenterContainer" parent="MapPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="MapPanel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MapTopRow" type="HBoxContainer" parent="MapPanel/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="MapCloseButton" type="Button" parent="MapPanel/Center/VBox/MapTopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "← 返回"
+
+[node name="MapTitle" type="Label" parent="MapPanel/Center/VBox/MapTopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "地图"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MapCanvas" type="Control" parent="MapPanel/Center/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(1120, 430)
+layout_mode = 2
+focus_mode = 2
+script = ExtResource("22")
+
+[node name="MapTextPanel" type="VBoxContainer" parent="MapPanel/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="MapHint" type="Label" parent="MapPanel/Center/VBox/MapTextPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(900, 0)
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="MapStamina" type="Label" parent="MapPanel/Center/VBox/MapTextPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+
+[node name="MapNote" type="Label" parent="MapPanel/Center/VBox/MapTextPanel"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(900, 0)
+theme_override_colors/font_color = Color(1, 0.62, 0.52, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 2
+
+
+[node name="ActionPanel" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Dim" type="ColorRect" parent="ActionPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.5)
+[node name="Center" type="CenterContainer" parent="ActionPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="ActionPanel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ActionCloseButton" type="Button" parent="ActionPanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "← 返回"
+
+[node name="ActionTitle" type="Label" parent="ActionPanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="ActionHint" type="Label" parent="ActionPanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.70, 0.66, 1)
+theme_override_font_sizes/font_size = 16
+text = "（点按其它地方可以先不选）"
+horizontal_alignment = 1
+
+[node name="ActionList" type="VBoxContainer" parent="ActionPanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+
+[node name="SummaryCard" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 40
+visible = false
+
+[node name="Dim" type="ColorRect" parent="SummaryCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.85)
+[node name="Center" type="CenterContainer" parent="SummaryCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="SummaryCard/Center"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="SummaryTitle" type="Label" parent="SummaryCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+horizontal_alignment = 1
+
+[node name="SummaryKey" type="Label" parent="SummaryCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(680, 0)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SummaryHearsay" type="Label" parent="SummaryCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(680, 0)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SummaryHealth" type="Label" parent="SummaryCard/Center/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(680, 0)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SummaryLedger" type="Label" parent="SummaryCard/Center/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(680, 0)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SummaryDelta" type="Label" parent="SummaryCard/Center/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(680, 0)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="SummaryStatus" type="Label" parent="SummaryCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+
+[node name="BtnRow" type="HBoxContainer" parent="SummaryCard/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="SummaryNotebookButton" type="Button" parent="SummaryCard/Center/VBox/BtnRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "看记事本"
+
+[node name="NextRoundButton" type="Button" parent="SummaryCard/Center/VBox/BtnRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "下一回合"
+
+[node name="NotebookPanel" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+layer = 41
+visible = false
+
+[node name="Dim" type="ColorRect" parent="NotebookPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.9)
+[node name="Center" type="CenterContainer" parent="NotebookPanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="NotebookPanel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="NotebookCloseButton" type="Button" parent="NotebookPanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "← 返回"
+
+[node name="NotebookTitle" type="Label" parent="NotebookPanel/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "记事本"
+horizontal_alignment = 1
+
+[node name="NotebookTabs" type="HBoxContainer" parent="NotebookPanel/Center/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="NotebookMainTab" type="Button" parent="NotebookPanel/Center/VBox/NotebookTabs"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "记事本"
+
+[node name="NotebookItemsTab" type="Button" parent="NotebookPanel/Center/VBox/NotebookTabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "东西"
+
+[node name="NotebookPeopleTab" type="Button" parent="NotebookPanel/Center/VBox/NotebookTabs"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 20
+text = "人物"
+
+[node name="NotebookScroll" type="ScrollContainer" parent="NotebookPanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(764, 300)
+horizontal_scroll_mode = 0
+
+[node name="NotebookBody" type="Label" parent="NotebookPanel/Center/VBox/NotebookScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(760, 0)
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 19
+autowrap_mode = 2
+
+[node name="NotebookItemsScroll" type="ScrollContainer" parent="NotebookPanel/Center/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(764, 300)
+horizontal_scroll_mode = 0
+
+[node name="NotebookItemsList" type="VBoxContainer" parent="NotebookPanel/Center/VBox/NotebookItemsScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="NotebookPeopleScroll" type="ScrollContainer" parent="NotebookPanel/Center/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+custom_minimum_size = Vector2(764, 300)
+horizontal_scroll_mode = 0
+
+[node name="NotebookPeopleList" type="VBoxContainer" parent="NotebookPanel/Center/VBox/NotebookPeopleScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="NotebookCount" type="Label" parent="NotebookPanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+
+
+[node name="OtherSideCard" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Dim" type="ColorRect" parent="OtherSideCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.9)
+[node name="Center" type="CenterContainer" parent="OtherSideCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="OtherSideCard/Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="OtherSideTitle" type="Label" parent="OtherSideCard/Center/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "另一边 · 一"
+horizontal_alignment = 1
+
+[node name="OtherSideBody" type="Label" parent="OtherSideCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+theme_override_font_sizes/font_size = 20
+text = "她把那板药往围裙兜底按了按，又按了按。
+看了一眼他的背影。
+这孩子，什么都往肚子里咽。
+像她。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="OtherSideButton" type="Button" parent="OtherSideCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "继续"
+
+[node name="TransitionCard" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Dim" type="ColorRect" parent="TransitionCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.88)
+[node name="Center" type="CenterContainer" parent="TransitionCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="TransitionCard/Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TransitionTitle" type="Label" parent="TransitionCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "高考"
+horizontal_alignment = 1
+
+[node name="TransitionBody" type="Label" parent="TransitionCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+theme_override_font_sizes/font_size = 20
+text = "最后一场铃响，他把笔放下，跟着人群往外走。
+校门外挤满了人。他先往摊子那边看——母亲站在那儿，手里还攥着一把没择完的菜。
+她什么都没问，只说：走，回去吃饭。"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="TransitionButton" type="Button" parent="TransitionCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "走出考场"
+
+[node name="StorePanel" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Dim" type="ColorRect" parent="StorePanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.06, 0.05, 0.93)
+
+[node name="Center" type="CenterContainer" parent="StorePanel"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="StorePanel/Center"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="StoreLeaveButton" type="Button" parent="StorePanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "← 返回"
+
+[node name="StoreTitle" type="Label" parent="StorePanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 36
+text = "小卖部"
+horizontal_alignment = 1
+
+[node name="StoreFlavor" type="Label" parent="StorePanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(640, 0)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StoreScroll" type="ScrollContainer" parent="StorePanel/Center/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(764, 300)
+horizontal_scroll_mode = 0
+
+[node name="StoreRows" type="VBoxContainer" parent="StorePanel/Center/VBox/StoreScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="StoreSavings" type="Label" parent="StorePanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="StorePackButton" type="Button" parent="StorePanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "书包里还没有买来的东西"
+
+[node name="StoreStatus" type="Label" parent="StorePanel/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(560, 0)
+theme_override_font_sizes/font_size = 19
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="PhoneLayer" type="CanvasLayer" parent="."]
+script = ExtResource("14")
+
+[node name="PhoneSkin" type="Node" parent="PhoneLayer"]
+script = ExtResource("21")
+
+[node name="PhoneButton" type="Button" parent="PhoneLayer"]
+unique_name_in_owner = true
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -86.0
+offset_right = -30.0
+offset_bottom = -30.0
+theme_override_font_sizes/font_size = 20
+text = "手机"
+
+[node name="PhonePanel" type="PanelContainer" parent="PhoneLayer"]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -240.0
+offset_top = -290.0
+offset_right = 240.0
+offset_bottom = 290.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="PhoneLayer/PhonePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="PhoneTitle" type="Label" parent="PhoneLayer/PhonePanel/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "手机"
+horizontal_alignment = 1
+
+[node name="ContactsView" type="VBoxContainer" parent="PhoneLayer/PhonePanel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ContactQingmeiBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ContactsView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "青梅"
+
+[node name="ContactBrotherBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ContactsView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "兄弟"
+
+[node name="ContactClassmateBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ContactsView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "同学"
+
+[node name="ContactMotherBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ContactsView"]
+unique_name_in_owner = true
+disabled = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "母亲（没有手机）"
+
+[node name="ContactPartnerBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ContactsView"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "后来的那个人"
+
+[node name="ShopBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ContactsView"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "网购"
+
+[node name="DraftsBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ContactsView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "草稿箱"
+
+[node name="PhoneCloseBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ContactsView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "放下手机"
+
+[node name="ChatView" type="VBoxContainer" parent="PhoneLayer/PhonePanel/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ChatBackBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ChatView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "← 返回"
+
+[node name="ChatTitle" type="Label" parent="PhoneLayer/PhonePanel/VBox/ChatView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "青梅"
+horizontal_alignment = 1
+
+[node name="ChatLog" type="Label" parent="PhoneLayer/PhonePanel/VBox/ChatView"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(430, 300)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 2
+
+[node name="ChatNextBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ChatView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "继续"
+
+[node name="ChatChoiceBox" type="VBoxContainer" parent="PhoneLayer/PhonePanel/VBox/ChatView"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ChatChoiceABtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ChatView/ChatChoiceBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "你什么时候回来？"
+
+[node name="ChatChoiceBBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ChatView/ChatChoiceBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "外头不比家里，照顾好自己。"
+
+[node name="ChatChoiceCBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ChatView/ChatChoiceBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "（打字……）我不想你走。"
+
+
+[node name="DraftView" type="VBoxContainer" parent="PhoneLayer/PhonePanel/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="DraftBackBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/DraftView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "← 返回"
+
+[node name="DraftTitle" type="Label" parent="PhoneLayer/PhonePanel/VBox/DraftView"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "草稿箱"
+horizontal_alignment = 1
+
+[node name="DraftLog" type="Label" parent="PhoneLayer/PhonePanel/VBox/DraftView"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(430, 300)
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 2
+
+
+[node name="ShopView" type="VBoxContainer" parent="PhoneLayer/PhonePanel/VBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="ShopBackBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ShopView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "← 返回"
+
+[node name="ShopTitle" type="Label" parent="PhoneLayer/PhonePanel/VBox/ShopView"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "网购"
+horizontal_alignment = 1
+
+[node name="ShopSavings" type="Label" parent="PhoneLayer/PhonePanel/VBox/ShopView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 17
+text = "积蓄：0"
+
+[node name="ShopMassagerBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ShopView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "按摩仪"
+
+[node name="ShopRadioBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ShopView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "收音机"
+
+[node name="ShopGiftBtn" type="Button" parent="PhoneLayer/PhonePanel/VBox/ShopView"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "给她寄点东西"
+
+[node name="ShopScroll" type="ScrollContainer" parent="PhoneLayer/PhonePanel/VBox/ShopView"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(430, 230)
+horizontal_scroll_mode = 0
+
+[node name="ShopLog" type="Label" parent="PhoneLayer/PhonePanel/VBox/ShopView/ShopScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 17
+autowrap_mode = 2
+
+
+[node name="EndingCard" type="CanvasLayer" parent="."]
+unique_name_in_owner = true
+visible = false
+
+[node name="Dim" type="ColorRect" parent="EndingCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.05, 0.04, 0.88)
+
+[node name="Center" type="CenterContainer" parent="EndingCard"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="EndingCard/Center"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="EndingTitle" type="Label" parent="EndingCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "结局"
+horizontal_alignment = 1
+
+[node name="EndingBody" type="Label" parent="EndingCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+custom_minimum_size = Vector2(680, 0)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="EndingNextButton" type="Button" parent="EndingCard/Center/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "下一页"

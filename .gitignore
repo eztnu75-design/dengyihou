@@ -1,0 +1,18 @@
+# Godot 4
+.godot/
+.import/
+
+# Builds / exports
+exports/
+build/
+*.apk
+*.aab
+*.exe
+*.pck
+*.dmg
+*.zip
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+*.tmp

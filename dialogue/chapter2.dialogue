@@ -1,0 +1,115 @@
+# 《等以后》第二章「巷口」正式对话（2026-12-01）
+# 底本：故事线总纲第二章 + 分支与因果设计 v1.1（顺序选择）+ 购物与手机系统设计 v1（药店）。
+# 方针：方向级实现——功能级短句为主，不自创重大新剧情；不给主角/母亲/青梅起名字。
+# 结构（导演脚本 scripts/street_ch2.gd 按阶段触发）：
+#   ch2_teach_full  先去巷口：看全她给小孩讲题的过程（收敛点 察言 +1，一次性 gain_ch2_teach_full）
+#   ch2_teach_brief 先回家后到巷口：只剩收尾和一块写满的黑板（无加点）
+#   ch2_home_first  先回家：母亲把卖剩的包子包好让他带去巷口（收敛点 奔波 +1，一次性 gain_ch2_home_first；
+#                   FIX13 起与回合制自由项「帮着讲一道题」的 gain_ch2_teach_help 互斥，先占者得点）
+#   ch2_home_after  先巷口后回家：母亲短节拍（无加点）
+#   ch2_main        巷口主对话：双软门槛（察言藏书 / 开口问梦想）+ 送书选项，末尾章末钩子
+# R5 结构修订：ch2_main 菜单拆为 ch2_main_choice 回环段（理由同第一章
+# ch1_branch_a_choice：藏书/梦想/送书三旗标原单选只能取一，集满不可达）；
+# 门槛选项选过即消失并跳回菜单，「今天讲的」家常选项收尾进 ch2_main_tail。
+# 软门槛范式同第一章：条件回应用 [if ... /]，不达标由气泡菜单 hide_failed_responses 隐藏。
+# 回收范式：ch1_medicine_seen 的玩家在两段「回家」对话里都会闪过塞药小节拍（if 块）；
+# ch1_branch == "B"（一章去过巷口）的玩家，青梅在讲题全程段里多一句「你又来了」。
+
+using StatsSystem
+using StoryState
+
+~ ch2_teach_full
+放学时分，巷口的老槐树底下已经坐了半圈小孩，小板凳排得歪歪扭扭。
+她抱着书站在小黑板前，粉笔头捏在手里，先把昨天的拼音领着读了一遍。
+青梅: 跟我读——b，p，m，f。
+小孩们拖着长音跟读，读到 ü 的时候笑成一团。
+if StoryState.get_flag("ch1_branch", "") == "B":
+	青梅: 你又来了。站那儿听吧，别吓着他们。
+羊角辫的小姑娘把 ü 读成了 u，读了三遍都不对，急得脸都红了。
+青梅蹲下来，一个音一个音地陪她拆：先这样，再这样，慢慢来。
+小姑娘第四遍读对了，眼睛一下子亮起来，坐回去的时候腰板都挺直了。
+if 察言 >= 3:
+	黑板角上用粉笔写着一个年份，字不大，是她弟弟上初中的年份。
+一黑板的字写完，她直起腰，拿袖子擦了擦额角的汗。
+if not StoryState.get_flag("gain_ch2_teach_full", false):
+	do StatsSystem.add_stat("察言", 1)
+	do StoryState.set_flag("gain_ch2_teach_full", true)
+站着听完一整堂「课」。她讲题时那个认真劲儿，他记住了。
+=> END
+
+~ ch2_teach_brief
+他赶到巷口的时候，小孩已经散得差不多了，小板凳还歪在树底下。
+黑板上写满了拼音，密密麻麻，一笔一划都很认真。
+她正拿着板擦，一行一行慢慢擦，像有点舍不得。
+青梅: 都学完了。你来晚了。
+她说这话的时候没抬头，板擦在黑板上停了停，又接着擦。
+=> END
+
+~ ch2_home_first
+他先回了家。母亲正收摊，蒸笼里剩下最后两个包子，还冒着热气。
+母亲: 回来了？正好，这俩包子，你给巷口那几个娃带去。
+母亲: 那姑娘天天教他们念书，也不容易。
+她把包子用油纸包好，塞进他手里，包子烫得他换了两回手。
+if StoryState.get_flag("ch1_medicine_seen", false):
+	母亲转身收钱的时候，又把一板药往围裙兜里塞了塞。他看见了。和那天早上，一模一样。
+if not StoryState.get_flag("gain_ch2_home_first", false) and not StoryState.get_flag("gain_ch2_teach_help", false):
+	do StatsSystem.add_stat("奔波", 1)
+	do StoryState.set_flag("gain_ch2_home_first", true)
+替家里跑这一趟，脚程比早上更稳了。
+=> END
+
+~ ch2_home_after
+他回到摊子前的时候，母亲正把最后一屉蒸笼搬下来。
+母亲: 巷口那边，散了？
+他: 散了。她说明年还教。
+母亲点点头，把豆浆桶的盖子扣紧。
+if StoryState.get_flag("ch1_medicine_seen", false):
+	母亲转身收钱，顺手又把一板药往围裙兜里塞。他站着看她塞完，把空了的豆浆桶拎到一边。
+=> END
+
+~ ch2_main
+小孩都回家了。巷口安静下来，只剩黑板和没擦干净的粉笔灰。
+她把板擦放下，活动了一下写酸了的手腕。
+=> ch2_main_choice
+
+~ ch2_main_choice
+他其实站了一会儿了，有句话在嘴边转了几圈。
+- 今天讲的，他们都能跟上吗？
+	青梅: 羊角辫那个最慢，也最肯学。别人读一遍的，她读十遍，读对了才肯坐下。
+	她说完，自己先笑了一下，像是想起了什么。
+	=> ch2_main_tail
+- 黑板后面，好像藏着什么……（察言） [if 察言 >= 3 and not StoryState.get_flag("ch2_book_seen", false) /]
+	do StoryState.set_flag("ch2_book_seen", true)
+	黑板后面的夹缝里，塞着一本师范招考的书，书脊都翻毛了。
+	她发现他在看，赶紧把书往里又塞了塞，动作快得像做错了事。
+	青梅: ……旧书，随便翻翻的。
+	=> ch2_main_choice
+- 你以后……是真想当老师？（开口） [if 开口 >= 5 and not StoryState.get_flag("ch2_dream_known", false) /]
+	do StoryState.set_flag("ch2_dream_known", true)
+	她愣住了，低头抠着粉笔头，抠了半天。
+	青梅: 想啊。从小就想。
+	青梅: 等我弟上初中了再说吧。他上了初中，家里就松快了，我再去考。
+	她说得很平静，像这件事已经在心里排演过很多遍。
+	=> ch2_main_choice
+- （把刚买的师范招考书递给她）（开口） [if StoryState.get_flag("shop_book_bought", false) and 开口 >= 5 and not StoryState.get_flag("ch2_book_given", false) /]
+	do StoryState.set_flag("ch2_book_given", true)
+	他把那本书从书包里掏出来，递过去。书店的新书，封面还带着塑封的亮。
+	她接过去，翻了两页，又合上，抱在怀里抱了好一会儿。
+	青梅: ……你别对我这么好。好得我都不知道该怎么还。
+	他想说不用还，话到嘴边，变成了「顺路买的」。
+	=> ch2_main_choice
+
+~ ch2_main_tail
+她把黑板立正了些，拍了拍手上的粉笔灰。
+青梅: 明年这时候，他们该学算术了。我还在这儿教他们。
+她说这话的时候，语气太肯定了，肯定得像在说服自己。
+=> END
+
+# 送书未遂的即时补丁（E6，扩充方案 §6.6 第 3 层）：仅回合制在
+# ch2_main 播完后由 round_hub 按条件接播（买过书、没递出去、开口
+# 不足）——让「锁」成为人物而非系统。章节制不播，旗标不动。
+~ ch2_book_unsaid
+书买回来了。
+话到嘴边，又觉得唐突。
+回家的路上，他走得很慢，书在包里，一下一下地硌着背。
+=> END
